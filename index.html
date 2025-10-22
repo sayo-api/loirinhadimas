@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loirinha Dimas - A Melhor do Cenário</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a0015 50%, #000000 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff0080 0%, #8b008b 100%);
+            padding: 1.5rem 0;
+            box-shadow: 0 10px 30px rgba(255, 0, 128, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: sparkle 20s linear infinite;
+        }
+
+        @keyframes sparkle {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 0 15px;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px #ffffff, 0 0 40px #ffffff, 0 4px 8px rgba(0, 0, 0, 0.8);
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+            animation: glowWhite 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px #ffffff);
+        }
+
+        @keyframes glowWhite {
+            0%, 100% { 
+                filter: brightness(1) drop-shadow(0 0 15px #ffffff); 
+            }
+            50% { 
+                filter: brightness(1.3) drop-shadow(0 0 25px #ffffff); 
+            }
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: #ffffff;
+            font-style: italic;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            text-shadow: 0 0 15px rgba(255, 0, 128, 0.8), 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ff0080;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            padding: 0 15px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            background: linear-gradient(135deg, #ff0080, #8b008b);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 128, 0.5);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 15px;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #ff0080, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff0080, transparent);
+        }
+
+        .about-content {
+            background: linear-gradient(135deg, rgba(255, 0, 128, 0.1), rgba(139, 0, 139, 0.1));
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid #ff0080;
+            box-shadow: 0 10px 40px rgba(255, 0, 128, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .about-content p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+            text-align: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: rgba(255, 0, 128, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 2px solid #ff0080;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 0, 128, 0.5);
+            background: rgba(255, 0, 128, 0.2);
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: #ff0080;
+        }
+
+        .accounts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .account-card {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(139, 0, 139, 0.3));
+            border-radius: 25px;
+            overflow: hidden;
+            border: 3px solid #ff0080;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+
+        .account-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(255, 0, 128, 0.7);
+            border-color: #ffffff;
+        }
+
+        .account-image-container {
+            position: relative;
+            width: 100%;
+            background: #000;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .account-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .account-image-container:hover .account-image {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .account-image-container:hover .image-overlay {
+            opacity: 1;
+        }
+
+        .zoom-icon {
+            color: #fff;
+            font-size: 3rem;
+            text-shadow: 0 0 10px rgba(255, 0, 128, 1);
+        }
+
+        .account-info {
+            padding: 2rem;
+        }
+
+        .account-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ff0080;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        .account-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: #e8e8e8;
+        }
+
+        .account-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .account-features li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255, 0, 128, 0.3);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .account-features li:last-child {
+            border-bottom: none;
+        }
+
+        .account-features li::before {
+            content: '✦ ';
+            color: #ff0080;
+            margin-right: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .price-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff0080, #8b008b);
+            padding: 1rem 2.2rem;
+            border-radius: 30px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            box-shadow: 0 8px 25px rgba(255, 0, 128, 0.6);
+        }
+
+        .warranty-badge {
+            display: inline-block;
+            background: rgba(0, 255, 0, 0.2);
+            border: 2px solid #00ff00;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #00ff00;
+            font-weight: bold;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            position: relative;
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90vh;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from { transform: translateY(-50%) scale(0.8); }
+            to { transform: translateY(-50%) scale(1); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: #fff;
+            font-size: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 10px rgba(255, 0, 128, 1);
+        }
+
+        .modal-close:hover {
+            color: #ff0080;
+            transform: scale(1.2);
+        }
+
+        .contact-container {
+            background: linear-gradient(135deg, rgba(255, 0, 128, 0.1), rgba(139, 0, 139, 0.1));
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            border: 2px solid #ff0080;
+            text-align: center;
+        }
+
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 1.8rem 2.5rem;
+            border-radius: 15px;
+            border: 2px solid #ff0080;
+            transition: all 0.3s ease;
+            min-width: 280px;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .contact-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 0, 128, 0.5);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #ff0080;
+        }
+
+        .contact-item a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .contact-item a:hover {
+            color: #ff0080;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #ff0080 0%, #8b008b 100%);
+            padding: 2rem 15px;
+            text-align: center;
+            margin-top: 3rem;
+            box-shadow: 0 -10px 30px rgba(255, 0, 128, 0.3);
+        }
+
+        footer p {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .floating-diamond {
+            position: fixed;
+            width: 25px;
+            height: 25px;
+            background: linear-gradient(135deg, #ff0080, #ffffff);
+            transform: rotate(45deg);
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(45deg); }
+            50% { transform: translateY(-20px) rotate(45deg); }
+        }
+
+        .floating-diamond:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .floating-diamond:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+        .floating-diamond:nth-child(3) { bottom: 15%; left: 20%; animation-delay: 2s; }
+        .floating-diamond:nth-child(4) { bottom: 25%; right: 10%; animation-delay: 3s; }
+
+        @media (max-width: 768px) {
+            .logo { font-size: 2rem; }
+            .section-title { font-size: 1.6rem; }
+            .accounts-grid { grid-template-columns: 1fr; }
+            nav a { font-size: 0.85rem; padding: 0.4rem 1rem; }
+            .about-content { padding: 1.5rem; }
+            .services-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+            .contact-methods { flex-direction: column; }
+            .contact-item { min-width: 100%; max-width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+            .logo { font-size: 1.6rem; }
+            .tagline { font-size: 0.85rem; }
+            nav a { font-size: 0.75rem; padding: 0.4rem 0.8rem; }
+            .section-title { font-size: 1.4rem; }
+            .account-info { padding: 1.2rem; }
+            .account-title { font-size: 1.2rem; }
+            .price-tag { font-size: 1.15rem; padding: 0.7rem 1.5rem; }
+            .modal-close { top: 10px; right: 20px; font-size: 35px; }
+        }
+
+        @media (max-width: 360px) {
+            .logo { font-size: 1.4rem; }
+            .accounts-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-diamond"></div>
+    <div class="floating-diamond"></div>
+    <div class="floating-diamond"></div>
+    <div class="floating-diamond"></div>
+
+    <header>
+        <div class="header-content">
+            <h1 class="logo">Loirinha Dimas</h1>
+            <p class="tagline">A melhor do cenário</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#contas">Contas</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="sobre">
+            <h2 class="section-title">Sobre Loirinha Dimas</h2>
+            <div class="about-content">
+                <p><strong>💎 BEM-VINDOS AO GRUPO DE VENDAS DA LOIRINHA DIMAS! 💎</strong></p>
+                <p>Referência no mercado de Free Fire! Especializada em contas premium, diamantes, passes e muito mais. Entrega imediata com segurança total.</p>
+                <p><strong>📱 ADM Oficial:</strong> @loirinha_dimas<br>
+                <strong>💳 Pagamento:</strong> PIX (única forma aceita)<br>
+                <strong>⚡ Entrega:</strong> Imediata após confirmação</p>
+                <p style="color: #ffff00; font-weight: bold; margin-top: 1.5rem;">⚠️ ATENÇÃO: Compre apenas com o ADM oficial! Não me responsabilizo por compras feitas por terceiros.</p>
+
+                <div class="services-grid">
+                    <div class="service-card"><h3>📌 Seguidores</h3><p>Instagram e TikTok</p></div>
+                    <div class="service-card"><h3>📌 Curtidas</h3><p>Instagram e TikTok</p></div>
+                    <div class="service-card"><h3>📌 Passe Elite</h3><p>Ativação imediata</p></div>
+                    <div class="service-card"><h3>📌 Diamantes</h3><p>Recarga segura</p></div>
+                    <div class="service-card"><h3>📌 Contas FF</h3><p>Android e iOS</p></div>
+                    <div class="service-card"><h3>📌 Guildas</h3><p>Gerenciamento</p></div>
+                    <div class="service-card"><h3>📌 Tela Stream</h3><p>Para streamers</p></div>
+                    <div class="service-card"><h3>📌 Armas</h3><p>Atributadas</p></div>
+                    <div class="service-card"><h3>📌 Tokens</h3><p>Universal</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contas">
+            <h2 class="section-title">Contas Disponíveis</h2>
+            <div class="accounts-grid">
+                <div class="account-card">
+                    <div class="account-image-container" onclick="openModal('https://res.cloudinary.com/akameapisv2/image/upload/v1761173590/posts/mqghvvwmdcw4pewraweu.jpg')">
+                        <img src="https://res.cloudinary.com/akameapisv2/image/upload/v1761173590/posts/mqghvvwmdcw4pewraweu.jpg" alt="Conta Impecável" class="account-image">
+                        <div class="image-overlay"><span class="zoom-icon">🔍</span></div>
+                    </div>
+                    <div class="account-info">
+                        <h3 class="account-title">🎮 EDIÇÃO RARA COLECIONADOR</h3>
+                        <p class="account-description">Conta exclusiva para colecionadores sérios. Itens raros e evolutivos que impressionam no lobby e dominam nas partidas.</p>
+                        <ul class="account-features">
+                            <li>825+ Skins de Roupas Exclusivas</li>
+                            <li>4 Conjuntos Angelicais Raríssimos</li>
+                            <li>19 Armas Evolutivas + Emotes</li>
+                            <li>4 Skins Coelho Limitadas</li>
+                            <li>Primeira Incubadora Prime 8</li>
+                            <li>Full Yang Yang Completo</li>
+                            <li>7 Skins de Punho Raros</li>
+                            <li>7 Animações de Entrada</li>
+                            <li>4 Skins Top Criminal</li>
+                        </ul>
+                        <div class="price-tag">R$ 899,99</div>
+                        <div class="warranty-badge">✅ OFERTA LIMITADA</div>
+                    </div>
+                </div>
+
+                <div class="account-card">
+                    <div class="account-image-container" onclick="openModal('https://res.cloudinary.com/akameapisv2/image/upload/v1761173591/posts/lzu8qmzqeqcn0fh5ptva.jpg')">
+                        <img src="https://res.cloudinary.com/akameapisv2/image/upload/v1761173591/posts/lzu8qmzqeqcn0fh5ptva.jpg" alt="BBZINHA ANTIGA" class="account-image">
+                        <div class="image-overlay"><span class="zoom-icon">🔍</span></div>
+                    </div>
+                    <div class="account-info">
+                        <h3 class="account-title">😾 VETERANA ANTIGA - RARIDADES OLD</h3>
+                        <p class="account-description">Conta antiga autêntica com itens impossíveis de conseguir hoje. Raridade pura para quem entende do jogo.</p>
+                        <ul class="account-features">
+                            <li>Anjo Masculino Original</li>
+                            <li>Anjo Feminino Tricolor</li>
+                            <li>Ragnarok Completo</li>
+                            <li>Passe Jaguar Raro</li>
+                            <li>Trio Naruto (Naruto + Obito + Kakashi)</li>
+                            <li>Sombra Roxa Exclusiva</li>
+                            <li>Cabelinho Rosa + Barbinha Velho</li>
+                            <li>Sapato Astro Masculino</li>
+                            <li>Armas Evolutivas Antigas</li>
+                            <li>Cabelo Fitinha Original</li>
+                            <li>500+ Peitorais Raros</li>
+                        </ul>
+                        <div class="price-tag">R$ 600,00</div>
+                        <div class="warranty-badge">✅ GARANTIA 15 DIAS</div>
+                    </div>
+                </div>
+
+                <div class="account-card">
+                    <div class="account-image-container" onclick="openModal('https://res.cloudinary.com/akameapisv2/image/upload/v1761173590/posts/fvar5exxadgm48k1nupw.jpg')">
+                        <img src="https://res.cloudinary.com/akameapisv2/image/upload/v1761173590/posts/fvar5exxadgm48k1nupw.jpg" alt="Raridade Veterana" class="account-image">
+                        <div class="image-overlay"><span class="zoom-icon">🔍</span></div>
+                    </div>
+                    <div class="account-info">
+                        <h3 class="account-title">🤴 VETERANA SUPREMA - 841 PEITORAIS</h3>
+                        <p class="account-description">Conta lendária com histórico impressionante. Passes antigos raríssimos e coleção completa de itens exclusivos.</p>
+                        <ul class="account-features">
+                            <li>841 Peitorais Únicos</li>
+                            <li>Passes 2°, 5°, 8°, 9°, 10°, 13° (raros)</li>
+                            <li>Todos Passes de Fogo em Diante</li>
+                            <li>Incubadoras 3P/5P/7P Lotadas</li>
+                            <li>Fitinha Azul + Amarela Masculina</li>
+                            <li>Skins de Parcerias Completas</li>
+                            <li>2 Angelicais Masculinas (Azul/Vermelho)</li>
+                            <li>4 Armas Evolutivas (2 Full)</li>
+                            <li>Maquiagem Maníaco do Golpe</li>
+                            <li>Lobão 3P Masculino</li>
+                            <li>Pack Naruto: Naruto, Pain, Kakashi, Sakura</li>
+                            <li>Ying Yang Dourado + Azul M</li>
+                            <li>3 Skins de Punhos Raros</li>
+                            <li>200.140 Diamantes Investidos</li>
+                        </ul>
+                        <div class="price-tag">R$ 1.600,00</div>
+                        <div class="warranty-badge">🔑 LOGIN LIVRE</div>
+                    </div>
+                </div>
+
+                <div class="account-card">
+                    <div class="account-image-container" onclick="openModal('https://res.cloudinary.com/akameapisv2/image/upload/v1761173590/posts/ilzut8frpqs8odaoe483.jpg')">
+                        <img src="https://res.cloudinary.com/akameapisv2/image/upload/v1761173590/posts/ilzut8frpqs8odaoe483.jpg" alt="Full Passe de Fogo" class="account-image">
+                        <div class="image-overlay"><span class="zoom-icon">🔍</span></div>
+                    </div>
+                    <div class="account-info">
+                        <h3 class="account-title">🔥 PASSE DE FOGO COMPLETO - MESTRE</h3>
+                        <p class="account-description">Conta extremamente evoluída com histórico competitivo. Rank Mestre nas temporadas antigas e coleção absurda.</p>
+                        <ul class="account-features">
+                            <li>Full Passe de Fogo 100%</li>
+                            <li>970+ Skins Premium</li>
+                            <li>Rank Mestre S4 e S5</li>
+                            <li>Level 78 Ultra Evoluída</li>
+                            <li>Login Totalmente Livre</li>
+                            <li>Emblemas Raros de Temporada</li>
+                            <li>Itens Colecionáveis Únicos</li>
+                            <li>Personalização 100% Completa</li>
+                        </ul>
+                        <div class="price-tag">R$ 3.499,99</div>
+                        <div class="warranty-badge">📩 RARIDADE MÁXIMA</div>
+                    </div>
+                </div>
+
+                <div class="account-card">
+                    <div class="account-image-container" onclick="openModal('https://res.cloudinary.com/akameapisv2/image/upload/v1761173590/posts/icrgdrrvityfbyyzq0jl.jpg')">
+                        <img src="https://res.cloudinary.com/akameapisv2/image/upload/v1761173590/posts/icrgdrrvityfbyyzq0jl.jpg" alt="Conta Premium VIP" class="account-image">
+                        <div class="image-overlay"><span class="zoom-icon">🔍</span></div>
+                    </div>
+                    <div class="account-info">
+                        <h3 class="account-title">💎 PREMIUM VIP STREAMER</h3>
+                        <p class="account-description">Conta ideal para streamers e profissionais. Tudo que você precisa para criar conteúdo de alto nível.</p>
+                        <ul class="account-features">
+                            <li>600+ Skins de Personagem</li>
+                            <li>25+ Armas Evolutivas Full</li>
+                            <li>Todos Bundles Raros</li>
+                            <li>Coleção Completa de Veículos</li>
+                            <li>5.000 Diamantes Inclusos</li>
+                            <li>Passe Booyah Ativo</li>
+                            <li>Emblemas Exclusivos Raros</li>
+                            <li>Emotes + Adesivos Colecionáveis</li>
+                        </ul>
+                        <div class="price-tag">R$ 2.200,00</div>
+                        <div class="warranty-badge">✅ GARANTIA TOTAL</div>
+                    </div>
+                </div>
+
+                <div class="account-card">
+                    <div class="account-image-container" onclick="openModal('https://res.cloudinary.com/akameapisv2/image/upload/v1761173590/posts/icrgdrrvityfbyyzq0jl.jpg')">
+                        <img src="https://res.cloudinary.com/akameapisv2/image/upload/v1761173590/posts/icrgdrrvityfbyyzq0jl.jpg" alt="Conta Starter" class="account-image">
+                        <div class="image-overlay"><span class="zoom-icon">🔍</span></div>
+                    </div>
+                    <div class="account-info">
+                        <h3 class="account-title">⭐ STARTER PREMIUM - MELHOR CUSTO</h3>
+                        <p class="account-description">Conta perfeita para começar com estilo! Conteúdo de qualidade sem pesar no bolso. Excelente custo-benefício.</p>
+                        <ul class="account-features">
+                            <li>150+ Skins de Personagem</li>
+                            <li>10+ Armas Exclusivas</li>
+                            <li>3 Bundles Completos</li>
+                            <li>2.000 Diamantes Inclusos</li>
+                            <li>Level 45 com Emblemas</li>
+                            <li>Passe Booyah Ativo</li>
+                            <li>Itens de Eventos Recentes</li>
+                        </ul>
+                        <div class="price-tag">R$ 450,00</div>
+                        <div class="warranty-badge">🔥 SUPER OFERTA</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato">
+            <h2 class="section-title">Entre em Contato</h2>
+            <div class="contact-container">
+                <p style="font-size: 1.3rem; margin-bottom: 2rem;">
+                    Interessou em alguma conta? Entre em contato e garanta a sua agora mesmo!
+                </p>
+                <div class="contact-methods">
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <h3>WhatsApp</h3>
+                        <a href="https://wa.me/5521975022702" target="_blank">(21) 97502-2702</a>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📸</div>
+                        <h3>Instagram</h3>
+                        <a href="https://instagram.com/Loirinha_Dimas" target="_blank">@Loirinha_Dimas</a>
+                    </div>
+                </div>
+                <p style="margin-top: 2rem; font-size: 1.1rem; color: #ffb3d9;">
+                    💖 Atendimento: Segunda a Domingo, 9h às 22h<br>
+                    ✨ Parcele em até 3x | Aceitamos PIX<br>
+                    🔒 Garantia e segurança em todas as transações
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p><strong>LOIRINHA DIMAS</strong> - A melhor do cenário</p>
+        <p>© 2025 Todos os direitos reservados</p>
+        <p style="font-size: 0.9rem; margin-top: 1rem; opacity: 0.8;">
+            Segurança e profissionalismo em cada venda 🔒
+        </p>
+    </footer>
+
+    <!-- Modal -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        function openModal(imgSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.style.display = 'block';
+            modalImg.src = imgSrc;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fecha o modal com a tecla ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
